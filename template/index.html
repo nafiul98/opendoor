@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<main>
+<div id="business"><p>Loading…</p></div>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the assistant</h2>
+  <p>It can check services, prices and hours, and fill in the request form above.</p>
+  <p class="assistant-note">Your messages and this page's facts go to the AI provider you choose in the settings below. The assistant can't send a request or make a booking.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… You can use the page without it.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</main>
+</body>
+</html>
