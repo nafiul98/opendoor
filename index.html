@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenDoor site builder</title>
+<meta name="description" content="Fill in one form and download a small business website that both people and AI agents can use.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="template/styles.css"><link rel="stylesheet" href="builder.css">
+<script type="module" src="builder.js"></script>
+</head>
+<body class="builder">
+<header class="lead">
+  <svg viewBox="0 0 300 260" aria-hidden="true"><rect width="300" height="260" fill="#ffc93c"/><rect x="0" y="222" width="300" height="38" fill="#123c36"/><rect x="92" y="38" width="116" height="184" fill="#123c36"/><rect x="102" y="48" width="96" height="174" fill="#fff6d8"/><path d="M102 48L166 70V244L102 222Z" fill="#e4572e"/><path d="M112 66L156 80V136L112 124Z" fill="#c43f1a"/><circle cx="154" cy="160" r="6" fill="#ffc93c"/><path d="M198 222L262 260H150L166 244V222Z" fill="#fff6d8" opacity=".85"/></svg>
+  <div><h1>OpenDoor</h1>
+  <p>Fill in one form. Get a website for your small business that customers can read and AI agents can use correctly.</p>
+  <p><a href="marlow/">See the finished example site</a></p></div>
+</header>
+<main class="work">
+<form id="form" autocomplete="off">
+  <h2>Your business</h2>
+  <label>Name<input id="name" maxlength="80"></label>
+  <label>What you do, in one sentence<textarea id="summary" rows="2" maxlength="200"></textarea></label>
+  <div class="row"><label>Currency<select id="currency"></select></label><label>Colour<input id="color" type="color"></label></div>
+  <h2>Services</h2><div id="services"></div><button type="button" class="add" id="add-service">Add a service</button>
+  <h2>Opening hours</h2><div id="hours"></div><button type="button" class="add" id="add-hours">Add hours</button>
+  <h2>Contact and rules</h2>
+  <label>Address<input id="address" maxlength="160"></label>
+  <div class="row"><label>Phone<input id="phone" maxlength="40"></label><label>Email<input id="email" type="email" maxlength="120"></label></div>
+  <label>Booking rules<textarea id="rules" rows="3" maxlength="600"></textarea></label>
+</form>
+<div class="result">
+  <div class="tabs" role="group" aria-label="Preview"><button type="button" id="show-people" aria-pressed="true">What people see</button><button type="button" id="show-agents" aria-pressed="false">What agents read</button></div>
+  <div id="people" class="frame"></div>
+  <pre id="agents" class="frame" hidden tabindex="0"></pre>
+  <ul id="errors" role="alert"></ul>
+  <button type="button" id="download">Download my website</button>
+  <p id="status" role="status">You get a ZIP. Unzip it and put the folder on any static web host that uses HTTPS.</p>
+</div>
+</main>
+<footer><p>Your answers stay in this browser. The example details are made up. OpenDoor is open source under Apache 2.0 and uses the Open Agentic Web reference runtime.</p></footer>
+</body>
+</html>

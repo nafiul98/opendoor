@@ -1,0 +1,1 @@
+{"name":"opendoor","version":"0.1.0","type":"module","license":"Apache-2.0","scripts":{"build":"node scripts/build.mjs","test":"node --test tests/*.test.mjs"}}
