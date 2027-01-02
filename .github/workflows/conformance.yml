@@ -15,4 +15,4 @@ jobs:
           node-version: 22
       - run: git clone --depth 1 https://github.com/cognizant-ai-labs/agentic-web.git
       - name: Run the challenge's conformance check with its scripted model
-        run: node agentic-web/conformance/check_site.mjs https://nafiul98.github.io/opendoor/marlow/ --scripted-only
+        run: node agentic-web/conformance/check_site.mjs https://nafiul98.github.io/opendoor/marlow/ --scripted-only && node agentic-web/conformance/check_site.mjs https://nafiul98.github.io/opendoor/street/ --scripted-only
