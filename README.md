@@ -12,17 +12,29 @@ A large platform can build its own agent integrations. A one-person salon or rep
 
 The page, the assistant and other sites' agents all read one file, `business.json`, through one set of functions, so they can't disagree about a price. The assistant can fill in the request form. It can't send it: the visitor sends it, and the owner confirms.
 
+## A street of shops
+
+[Sample Street](https://nafiul98.github.io/opendoor/street/) is a second open agentic website. It reads the public files of four OpenDoor shops and lets a visitor, or the assistant, search them together and add up one visit to several shops.
+
+- Prices are read live from each shop's own `business.json`. The street keeps no copy.
+- Each shop's own quote function adds up its part, and different currencies are never added together.
+- The street's agent can also hand a question to a shop's own agent network, as the specification describes.
+- Any OpenDoor site can join by its address. The street's address then includes it, so it can be shared.
+- Each shop's link opens its own site with the choices ticked. The visitor sends the request there.
+
+Facts from another site are checked before use and shown as text only.
+
 ## Run it
 
 You need Node.js 22 or newer.
 
 ```shell
-npm run build
+SITE_URL=http://localhost:8090 npm run build
 npm test
 python3 -m http.server 8090
 ```
 
-Open http://localhost:8090/ for the builder and http://localhost:8090/marlow/ for the example. Marlow is a made-up studio.
+Open http://localhost:8090/ for the builder, http://localhost:8090/marlow/ for a shop and http://localhost:8090/street/ for the street. The shops are made up. `SITE_URL` is where the street's agent looks for the shops' agents, so leave it out only for the published site.
 
 ## Publish a site
 
