@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Street, an OpenDoor street</title>
+<meta name="description" content="Compare services at several small shops. Every price comes live from the shop's own website.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="street.css">
+<script type="module" src="app.js"></script><script type="module" src="site.js"></script>
+</head>
+<body class="street">
+<header class="top"><h1>Sample Street</h1>
+<p>Four small shops, one search. Every price here is read live from the shop's own website, so the shop stays in charge of it. The shops are made up.</p></header>
+<main>
+<div class="columns">
+<div>
+  <form id="filter" autocomplete="off">
+    <label class="wide">What do you need?<input name="query" maxlength="80" placeholder="hem, lashes, nail trim"></label>
+    <label>Most you'd pay<input name="maxPrice" type="number" min="0" inputmode="decimal"></label>
+    <label>Most minutes<input name="maxMinutes" type="number" min="1" inputmode="numeric"></label>
+  </form>
+  <p id="count" role="status">Reading the shops' price lists…</p>
+  <div id="rows"></div>
+</div>
+<aside aria-labelledby="list-heading"><h2 id="list-heading">Your list</h2><div id="list"></div></aside>
+</div>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the street's assistant</h2>
+  <p>Try: “My dog needs her nails done, my bike has a flat and my trousers need a hem. What does that come to?”</p>
+  <p class="assistant-note">Your messages and the shops' public facts go to the AI provider you choose in the settings below. The assistant can't send a request or make a booking.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… You can use the page without it.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+<section class="join"><h2>Add a shop</h2>
+  <p>Any site made with <a href="../">OpenDoor</a> can join a street. Paste its address. Nobody has to approve it, and the street stores nothing.</p>
+  <form id="join"><label>Shop's address<input name="address" type="url" required placeholder="https://"></label><button>Add this shop</button></form>
+  <p id="join-status" role="status"></p></section>
+</main>
+</body>
+</html>
