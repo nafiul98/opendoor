@@ -8,6 +8,9 @@ export class Page {
     this.form.addEventListener("input", () => this.refresh());
     this.form.addEventListener("submit", (event) => event.preventDefault());
     this.form.elements.copy.addEventListener("click", () => this.copy());
+    // A street or another site can link here with services already ticked: ?services=id,id
+    const linked = (new URL(document.URL).searchParams.get("services") ?? "").split(",");
+    for (const box of this.form.querySelectorAll('[name="service"]')) if (linked.includes(box.value)) box.checked = true;
     this.refresh();
   }
 
